@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>...</title>
+
+<style>
+html,body{
+margin:0;
+width:100%;
+height:100%;
+overflow:hidden;
+background:#000;
+font-family:Arial;
+}
+
+#start{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#000;
+color:#fff;
+font-size:35px;
+cursor:pointer;
+user-select:none;
+}
+
+#img{
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+display:none;
+z-index:10;
+}
+
+.flash{
+animation:flash .08s infinite;
+}
+
+@keyframes flash{
+0%{filter:brightness(0);}
+50%{filter:brightness(4);}
+100%{filter:brightness(0);}
+}
+</style>
+</head>
+<body>
+
+<div id="start">
+👆 NHẤN ĐỂ BẮT ĐẦU
+</div>
+
+<img id="img" src="jumpscare.png">
+
+<audio id="sound" src="scream.mp3"></audio>
+
+<script>
+
+const start=document.getElementById("start");
+const img=document.getElementById("img");
+const sound=document.getElementById("sound");
+
+start.onclick=()=>{
+
+start.remove();
+
+setTimeout(()=>{
+
+img.style.display="block";
+img.classList.add("flash");
+
+sound.volume=1;
+sound.play();
+
+navigator.vibrate?.([150,80,150,80,150,80,150]);
+
+if(document.documentElement.requestFullscreen){
+document.documentElement.requestFullscreen().catch(()=>{});
+}
+
+},3000);
+
+}
+
+</script>
+
+</body>
+</html>
